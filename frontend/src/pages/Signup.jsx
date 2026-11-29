@@ -40,7 +40,7 @@ const SignUp = () => {
                             formData.append("profileImage", data.backendImage);
                         }
                         const response = await axios.post('/api/auth/signup', formData);
-                        console.log(response.config.data);
+                        console.log(response.data);
 
                         if (previewUrl.current) {
                             URL.revokeObjectURL(previewUrl.current);

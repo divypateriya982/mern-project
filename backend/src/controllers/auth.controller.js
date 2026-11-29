@@ -1,6 +1,7 @@
 import User from '../models/user.model.js';
 import bcrypt from 'bcryptjs';
 import { generateToken } from '../utils/helper.js';
+import uploadOnCloudinary from '../config/cloudinary.js';
 
 export const signup = async (req, res) => {
     try {
@@ -17,6 +18,14 @@ export const signup = async (req, res) => {
             return res.status(400).json({ message: 'User already exist' });
         }
 
+        console.log(req.file)
+
+        let profileImage;
+        if (req.file) {
+            profileImage = await uploadOnCloudinary(req.file.path);
+            console.log(profileImage)
+        }
+
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const user = await User.create({
@@ -24,7 +33,8 @@ export const signup = async (req, res) => {
             lastName,
             username,
             email,
-            password: hashedPassword
+            password: hashedPassword,
+            imageUrl: profileImage
         });
 
         const token = generateToken({
@@ -47,7 +57,8 @@ export const signup = async (req, res) => {
                 firstName,
                 lastName,
                 username,
-                email
+                email,
+                profileImage
             }
         })
 

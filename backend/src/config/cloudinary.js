@@ -1,5 +1,7 @@
 import { v2 as cloudinary } from "cloudinary"
 import fs from 'fs'
+import dotenv from "dotenv"
+dotenv.config();
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -13,12 +15,13 @@ const uploadOnCloudinary = async (filePath) => {
             return null;
         }
         const uploadResult = await cloudinary.uploader.upload(filePath);
-        console.log(uploadResult);
+        // console.log(uploadResult);
         fs.unlinkSync(filePath);
         return uploadResult.secure_url; 
     } catch (error) {
         fs.unlinkSync(filePath);
-        console.log(error)
+        console.log('Cloudinary upload failed', error);
+        throw error;
     }
 }
 
