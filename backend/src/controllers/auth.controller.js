@@ -18,12 +18,10 @@ export const signup = async (req, res) => {
             return res.status(400).json({ message: 'User already exist' });
         }
 
-        console.log(req.file)
-
         let profileImage;
         if (req.file) {
             profileImage = await uploadOnCloudinary(req.file.path);
-            console.log(profileImage)
+            // console.log(profileImage)
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
@@ -82,7 +80,7 @@ export const signin = async (req, res) => {
 
         const user = await User.findOne({ email });
         if (!user) {
-            res.status(400).json({
+            return res.status(400).json({
                 message: 'User does not exist'
             });
         }
