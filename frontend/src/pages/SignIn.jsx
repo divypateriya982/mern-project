@@ -14,16 +14,16 @@ const SignIn = () => {
                 <h1 className="text-[#064E3B] font-bold text-2xl sm:text-3xl text-center">Sign In</h1>
                 <form onSubmit={async (e) => {
                     e.preventDefault();
-                    setEmail('');
-                    setPassword('');
                     try {
                         const response = await axios.post('/api/auth/signin', {
                             email,
                             password
                         });
-                        console.log(response.config.data);
+                        setEmail('');
+                        setPassword('');
+                        console.log(response.config.data); //
                     } catch (error) {
-                        alert(error.response.data.message);
+                        alert(error.response?.data?.message || "Sign in failed");
                     }
                 }} className="w-full flex flex-col gap-4">
                     <input

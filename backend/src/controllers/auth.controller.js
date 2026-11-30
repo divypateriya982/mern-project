@@ -15,7 +15,7 @@ export const signup = async (req, res) => {
 
         const existUser = await User.findOne({ email });
         if (existUser) {
-            return res.status(400).json({ message: 'User already exist' });
+            return res.status(409).json({ message: 'User already exist' });
         }
 
         let profileImage;
@@ -80,14 +80,14 @@ export const signin = async (req, res) => {
 
         const user = await User.findOne({ email });
         if (!user) {
-            return res.status(400).json({
+            return res.status(401).json({
                 message: 'User does not exist'
             });
         }
 
         const check = await bcrypt.compare(password, user.password);
         if (!check) {
-            return res.status(400).json({
+            return res.status(401).json({
                 message: 'Incorrect password'
             });
         }
