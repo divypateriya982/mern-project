@@ -13,7 +13,7 @@ export const signup = async (req, res) => {
             });
         }
 
-        const existUser = await User.findOne({ email });
+        const existUser = await User.findOne({ $or: [{ email }, { username }] });
         if (existUser) {
             return res.status(409).json({ message: 'User already exist' });
         }
