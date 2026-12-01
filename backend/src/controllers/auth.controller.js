@@ -139,3 +139,33 @@ export const signout = async (req, res) => {
         });
     }
 }
+
+export const getuser = async (req, res) => {
+    try {
+        const userId = req.userId;
+        if (!req.userId) {
+            return res.status(401).json({ message: "Login required" });
+        }
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(401).json({
+                message: "Login required"
+            });
+        }
+        res.status(200).json({
+            message: "User fetched successfully",
+            user: {
+                firstName: user.firstName,
+                lastName: user.lastName,
+                username: user.username,
+                email: user.email,
+                profileImage: user.imageUrl
+            }
+        });
+    } catch (error) {
+        console.log("Get user error: ", error);
+        res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+}
