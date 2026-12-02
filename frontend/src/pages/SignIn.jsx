@@ -19,6 +19,8 @@ const SignIn = () => {
                             email,
                             password
                         });
+                        const res = await axios.get("/api/auth/me");
+                        await console.log(res)
                         setEmail('');
                         setPassword('');
                         console.log(response.config.data); //

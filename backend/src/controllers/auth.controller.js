@@ -163,7 +163,7 @@ export const getuser = async (req, res) => {
             }
         });
     } catch (error) {
-        console.log("Get user error: ", error);
+        console.log("Get user error: ", error.message);
         res.status(500).json({
             message: "Internal server error"
         });

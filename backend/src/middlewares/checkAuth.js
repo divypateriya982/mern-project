@@ -9,8 +9,8 @@ const checkAuth = (req, res, next) => {
             });
         }
         const decoded = verifyToken(token);
-        if (decoded?.userId) {
-            res.status(401).json({message: "Login required"});
+        if (!decoded?.userId) {
+            return res.status(401).json({message: "Login required"});
         }
         req.userId = decoded.userId;
         next();
