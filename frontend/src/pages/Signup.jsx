@@ -1,10 +1,14 @@
+import { useContext } from "react"
+import { DataContext } from "../context/UserContext"
 import { useRef, useState } from 'react';
 import dp from '../assets/user_dp.jpg'
 import { useNavigate } from 'react-router-dom'
 import axios from '../config/axiosConfig'
+import { toast } from 'react-toastify';
 
 const SignUp = () => {
     const navigate = useNavigate();
+    const { getUserData } = useContext(DataContext);
 
     const file = useRef(null);
     const previewUrl = useRef(null);
@@ -40,7 +44,8 @@ const SignUp = () => {
                             formData.append("profileImage", data.backendImage);
                         }
                         const response = await axios.post('/api/auth/signup', formData);
-                        console.log(response.data);
+                        getUserData();
+                        toast(response.data.message);
 
                         if (previewUrl.current) {
                             URL.revokeObjectURL(previewUrl.current);
@@ -49,9 +54,8 @@ const SignUp = () => {
                         setData(initialState);
                         setFrontendImage(dp);
                         if (file.current) file.current.value = '';
-                        navigate("/");
                     } catch (error) {
-                        alert(error.response.data.message);
+                        alert(error.response.data.message || "Sign Up failed");
                     }
                 }} className="w-full flex flex-col gap-4 items-center justify-center">
                     <input onChange={(e) => {

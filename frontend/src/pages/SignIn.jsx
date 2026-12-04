@@ -1,8 +1,11 @@
-import { useState } from "react"
+import { useContext, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import axios from "../config/axiosConfig"
+import { DataContext } from "../context/UserContext"
+import { toast } from "react-toastify"
 
 const SignIn = () => {
+    const { getUserData } = useContext(DataContext);
     const navigate = useNavigate();
 
     const [email, setEmail] = useState('');
@@ -19,12 +22,12 @@ const SignIn = () => {
                             email,
                             password
                         });
+                        getUserData();
+                        toast(response.data.message);
                         setEmail('');
                         setPassword('');
-                        alert(response.data.message);
-                        navigate("/");
                     } catch (error) {
-                        alert(error.response?.data?.message || "Sign in failed");
+                        alert(error.response?.data?.message || "Sign In failed");
                     }
                 }} className="w-full flex flex-col gap-4">
                     <input

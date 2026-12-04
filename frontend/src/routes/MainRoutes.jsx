@@ -3,9 +3,9 @@ import { Routes, Route } from 'react-router-dom'
 import AuthWrapper from './AuthWrapper'
 import UnAuthWrapper from './UnAuthWrapper'
 
+const Home = lazy(() => import('../pages/Home'))
 const SignUp = lazy(() => import('../pages/SignUp'))
 const SignIn = lazy(() => import('../pages/SignIn'))
-const Home = lazy(() => import('../pages/Home'))
 
 const MainRoutes = () => {
     return (
