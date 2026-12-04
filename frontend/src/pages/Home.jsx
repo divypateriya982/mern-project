@@ -5,7 +5,7 @@ import axios from "../config/axiosConfig"
 import { toast } from "react-toastify"
 
 const Home = () => {
-    const { userData, getUserData } = useContext(DataContext);
+    const { userData, setUserData } = useContext(DataContext);
 
     return (
         <div className="min-h-screen w-full bg-[#ECFDF5] flex items-center justify-center p-4 sm:p-6 md:p-8">
@@ -75,7 +75,7 @@ const Home = () => {
                     onClick={async () => {
                         try {
                             const response = await axios.post("/api/auth/signout");
-                            getUserData();
+                            setUserData(null);
                             toast(response.data.message);
                         } catch (error) {
                             alert(error.response?.data?.message || "Sign Out failed");

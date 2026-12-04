@@ -14,8 +14,8 @@ const UserContext = ({ children }) => {
         }
     }
     useEffect(() => {
-        !userData && getUserData();
-    }, [userData]);
+        getUserData();
+    }, []);
 
     const value = {
         userData,
