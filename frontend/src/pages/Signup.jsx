@@ -49,6 +49,7 @@ const SignUp = () => {
                         setData(initialState);
                         setFrontendImage(dp);
                         if (file.current) file.current.value = '';
+                        navigate("/");
                     } catch (error) {
                         alert(error.response.data.message);
                     }

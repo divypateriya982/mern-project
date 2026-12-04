@@ -19,11 +19,10 @@ const SignIn = () => {
                             email,
                             password
                         });
-                        const res = await axios.get("/api/auth/me");
-                        await console.log(res)
                         setEmail('');
                         setPassword('');
-                        console.log(response.config.data); //
+                        alert(response.data.message);
+                        navigate("/");
                     } catch (error) {
                         alert(error.response?.data?.message || "Sign in failed");
                     }
@@ -44,7 +43,7 @@ const SignIn = () => {
                         className="w-full py-2 sm:py-2.5 px-3 sm:px-3.5 rounded-xl text-emerald-950 placeholder:text-emerald-700/70 border border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition-all duration-200 text-sm sm:text-base" />
                     <button
                         type="submit"
-                        className="w-full bg-[#047857] hover:bg-[#065F46] py-2 sm:py-2.5 px-4 rounded-xl text-emerald-50 font-medium text-sm sm:text-base transition-colors duration-200 cursor-pointer">
+                        className="w-full bg-[#047857] hover:bg-[#065F46] py-2 sm:py-2.5 px-4 rounded-xl text-emerald-50 font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer active:scale-99">
                         Sign In
                     </button>
                 </form>
