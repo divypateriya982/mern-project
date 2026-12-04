@@ -10,8 +10,8 @@ const UserContext = ({ children }) => {
         setUserData(response.data.user);
     }
     useEffect(() => {
-        getUserData();
-    }, []);
+        !userData && getUserData();
+    }, [userData]);
 
     const value = {
         userData,

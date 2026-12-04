@@ -4,6 +4,7 @@ import dp from "../assets/user_dp.jpg"
 
 const Home = () => {
     const { userData } = useContext(DataContext);
+    console.log(userData)
 
     return (
         userData && (
